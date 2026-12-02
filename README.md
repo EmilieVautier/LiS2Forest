@@ -58,6 +58,21 @@ Sentinel-2 time series, auxiliary context variables and the six NFI attributes. 
 is provided; **all acquisitions of a given plot belong to the same split** (no leakage across acquisitions).
 
 ### `LiS2Forest_MT` – multi-temporal pairs (unlabeled)
+<p align="center">
+  <img src="assets/phenologie_saisons.gif" width="420" alt="Même forêt, quatre acquisitions LiDAR HD au fil des saisons">
+</p>
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="assets/plot_hiver_3D_cropped.png" width="190"><br><b>Hiver</b><br><sub>leaf off</sub></td>
+    <td align="center"><img src="assets/plot_printemps_3D_cropped.png" width="190"><br><b>Printemps</b><br><sub>leaf start</sub></td>
+    <td align="center"><img src="assets/plot_ete_3D_cropped.png" width="190"><br><b>Été</b><br><sub>leaf on</sub></td>
+    <td align="center"><img src="assets/plot_automne_3D_cropped.png" width="190"><br><b>Automne</b><br><sub>leaf shut</sub></td>
+  </tr>
+</table>
+
+<p align="center"><i>The same 10 m × 10 m forest patch captured by four LiDAR HD flights at different phenological stages.
+Ground and stems stay put; the canopy signal changes with leaf presence.</i></p>
 Pairs of point clouds of the **same 60 m × 60 m forest square** acquired at two different dates. Each pair is described
 by a `ConfigCode`:
 
