@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- Replace with your banner: assets/banner.png (e.g. a LiDAR HD forest point cloud next to a Sentinel-2 time series) -->
-<img src="assets/banner.png" alt="LiS2Forest banner" width="100%">
+<img src="assets/banner.svg" alt="LiS2Forest banner" width="100%">
 
 # 🌲 LiS2Forest
 
