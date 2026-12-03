@@ -16,8 +16,7 @@
 [**Paper**](https://neurips.cc/virtual/2026/157080) ·
 [**Download**](#-download) ·
 [**Tasks**](#-benchmark-tasks) ·
-[**Baselines**](#-baselines) ·
-[**Quick start**](#-quick-start) ·
+[**Leaderboard**](#-leaderboard) ·
 [**Citation**](#-citation)
 
 </div>
@@ -87,20 +86,50 @@ acquisitions, …). Squares overlapping validation / test NFI plots are excluded
 |---|---|---|---|
 | 1 | **Regression** of the 6 forest structural attributes | `LiS2Forest_NFI` | rRMSE (%), R² |
 | 2 | **Classification** of forest type and phenology | `LiS2Forest_NFI` | OA, weighted F1, mIoU |
-| 3 | **Self-supervised regression** under limited supervision | `LiS2Forest_MT` + 10 / 25 / 100 % of `LiS2Forest_NFI` | rRMSE (%) |
-| 4 | **Cross-acquisition plot matching** | overlap subsets | matching accuracy / inter-acquisition consistency |
+| 3 | **Self-supervised regression** under limited supervision | `LiS2Forest_MT` + `LiS2Forest_NFI` | rRMSE (%) |
+| 4 | **Cross-acquisition plot matching** | subsets of `LiS2Forest_MT` | matching accuracy / inter-acquisition consistency |
 
-## 📈 Baselines
+## 🏆 Leaderboard
+ 
+> ⚠️ **Provisional**: internal split with 5,417 test plots, mean ± standard deviation over seeds. Scores will be
+> recomputed on the official release split. Lower is better for rRMSE and stability, higher for matching and
+> classification. **Bold** = best score to beat.
+ 
+### Regression of the 6 attributes (`LiS2Forest_NFI`, rRMSE %)
+ 
+| # | Model | Inputs | H0 | Volume | Broadleaf vol. | Conifer vol. | Basal area | Density | Mean |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | OCNN-HRNet + cross-attention ([schema](#-reference-model)) | LiDAR + S2 + context | **13.6 ± 0.2** | **38.4 ± 0.4** | **48.2 ± 0.6** | **74.8 ± 0.8** | **34.7 ± 0.1** | **53.5 ± 0.1** | **43.9** |
+| 2 | OCNN-HRNet | LiDAR | 14.0 ± 0.1 | 39.6 ± 0.6 | 49.6 ± 0.7 | 79.9 ± 1.6 | 36.6 ± 0.3 | 54.0 ± 0.4 | 45.6 |
+ 
+### Self-supervised pre-training on `LiS2Forest_MT` (fine-tuning on 100 % of the training plots, rRMSE %)
+ 
+| # | Model | Pre-training | H0 | Volume | Broadleaf vol. | Conifer vol. | Basal area | Density | Mean |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | OCNN-HRNet + cross-attention | SimSiam on `LiS2Forest_MT` | 13.7 ± 0.2 | **38.2 ± 0.4** | **48.2 ± 0.5** | **74.1 ± 0.6** | **34.6 ± 0.3** | 53.7 ± 0.4 | **43.8** |
+| 2 | OCNN-HRNet + cross-attention | none | **13.6 ± 0.2** | 38.4 ± 0.4 | **48.2 ± 0.6** | 74.8 ± 0.8 | 34.7 ± 0.1 | **53.5 ± 0.1** | 43.9 |
+ 
+The two rows are within seed variability: **a pre-training that clearly beats training from scratch is still open.**
 
-> Untuned baselines from the paper. Lower rRMSE is better.
+### Classification (`LiS2Forest_NFI`)
+ 
+| Label | OA | Weighted F1 | mIoU |
+|---|---|---|---|
+| Forest type (4 classes) | 64.8 | 71.0 | 37.4 |
+| LiDAR phenology (4 classes) | 74.2 | 75.7 | 53.8 |
+ 
 
-| Model | Inputs | H0 | Volume | Vol. broadleaf | Vol. coniferous | Basal area | Density |
-|---|---|---|---|---|---|---|---|
-| OCNN-HRNet | LiDAR | – | – | – | – | – | – |
-| OCNN-HRNet + cross-attention | LiDAR + S2 + context | – | – | – | – | – | – |
-
-**Inter-acquisition stability** (task 4): mean relative difference between the predictions of two flights of the same
-forest. *To be completed.*
+### Cross-acquisition plot matching (`LiS2Forest_MT`)
+ 
+Nearest neighbour (L2) on fuel metrics from LidarForFuel (CBH, CFL, MFL, FL_0_1, FSG), 795 pairs per group.
+ 
+| Pair of flights | Top-1 | Top-5 | Top-10 |
+|---|---|---|---|
+| leaf-off / leaf-off | 50.8 | 67.3 | 71.9 |
+| leaf-on / leaf-on | **62.1** | **75.6** | **80.8** |
+| leaf-off → leaf-on (1 growing season) | 6.2 | 10.6 | 15.7 |
+| leaf-on → leaf-off | 7.3 | 18.7 | 23.9 |
+ 
 
 Contributions are welcome: open an issue or a pull request with your results on the official test split.
 
@@ -131,27 +160,8 @@ LiS2Forest/
         └── <pair_id>_overlap_info.csv             flight and pair metadata
 ```
 
-**Pre-processing.** Heights are normalized with a TIN on ground points (class 2), isolated points are removed
-(statistical outlier removal before and after normalization) and points are restricted to −2 m ≤ Z ≤ 60 m.
+**Pre-processing.** Heights are normalized with a TIN on ground points (class 2).
 
-## 🚀 Quick start
-
-```python
-import laspy, pandas as pd
-
-# One labeled plot
-meta = pd.read_csv("LiS2Forest_NFI/metadata.csv")
-row = meta.iloc[0]
-las = laspy.read(f"LiS2Forest_NFI/lidar/{row.plot_id}_cropped_normalized.laz")
-print(row.plot_id, len(las.points), "points | H0 =", row.H0_wac, "m")
-
-# One multi-temporal pair
-import glob
-pair_dir = sorted(glob.glob("LiS2Forest_MT/FF1/0011/*/"))[0]
-pair = sorted(glob.glob(pair_dir + "*.laz"))
-a, b = laspy.read(pair[0]), laspy.read(pair[1])
-print("same forest, two flights:", len(a.points), "vs", len(b.points), "points")
-```
 
 ## 📝 Citation
 
