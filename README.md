@@ -25,6 +25,10 @@
 
 ## 📌 Overview
 
+<table>
+<tr>
+<td width="62%" valign="top">
+
 **LiS2Forest** combines three complementary data sources over mainland France:
 
 - 🛩️ **Airborne LiDAR point clouds** from the French national **LiDAR HD** programme,
@@ -36,6 +40,13 @@ captured **twice or more**, by different sensors, providers and seasons (leaf-on
 overlap zones to provide both a **large unlabeled set of paired point clouds** and a **labeled overlap subset**, which
 makes it possible to evaluate not only *how accurate* a model is, but also *how stable* its predictions are across
 acquisitions of the same forest.
+
+</td>
+<td width="38%" align="center" valign="middle">
+<img src="assets/phenologie_saisons.gif" alt="Seasonal NDVI over France" width="85%">
+</td>
+</tr>
+</table>
 
 ## 🎯 Objective: forest attribute models that are robust to acquisition conditions
  
@@ -65,9 +76,6 @@ Sentinel-2 time series, auxiliary context variables and the six NFI attributes. 
 is provided; **all acquisitions of a given plot belong to the same split** (no leakage across acquisitions).
 
 ### `LiS2Forest_MT` – multi-temporal pairs (unlabeled)
-<p align="center">
-  <img src="assets/phenologie_saisons.gif" width="420" alt="Même forêt, quatre acquisitions LiDAR HD au fil des saisons">
-</p>
 
 <p align="center"><i>The same 10 m × 10 m forest patch captured by four LiDAR HD flights at different phenological stages.
 Ground and stems stay put; the canopy signal changes with leaf presence.</i></p>
