@@ -182,4 +182,4 @@ Geographic and Forest Information (**IGN**), and on **Copernicus Sentinel-2** da
 
 ## 📬 Contact
 
-Emilie Vautier – *email to add* · Open an issue for questions about the data or the benchmark.
+Emilie Vautier – emilie.vautier@ign.fr · Open an issue for questions about the data or the benchmark.
