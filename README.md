@@ -37,6 +37,13 @@ overlap zones to provide both a **large unlabeled set of paired point clouds** a
 makes it possible to evaluate not only *how accurate* a model is, but also *how stable* its predictions are across
 acquisitions of the same forest.
 
+## 🎯 Objective: forest attribute models that are robust to acquisition conditions
+ 
+National LiDAR programmes such as LiDAR HD are flown block by block over several years, by different providers and
+sensors, and in every season. An operational model must give **the same answer for the same forest, whatever the flight
+that captured it**, and say where it can be trusted. LiS2Forest is built to measure this.
+
+
 ## 📊 LiS2Forest in numbers
 
 | | |
