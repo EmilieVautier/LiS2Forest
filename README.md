@@ -43,7 +43,7 @@ acquisitions of the same forest.
 
 </td>
 <td width="38%" align="center" valign="middle">
-<img src="assets/phenologie_saisons.gif" alt="Seasonal NDVI over France" width="80%">
+<img src="assets/phenologie_saisons.gif" alt="Seasonal NDVI over France" width="60%">
 </td>
 </tr>
 </table>
