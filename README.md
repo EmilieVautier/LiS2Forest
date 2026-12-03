@@ -34,19 +34,18 @@
 - 🛩️ **Airborne LiDAR point clouds** from the French national **LiDAR HD** programme,
 - 🛰️ **Sentinel-2 time series** (one year of monthly observations per plot),
 - 🌳 **National Forest Inventory (NFI) field measurements** as ground truth.
-
-Its distinctive feature is **multi-temporality**: LiDAR HD acquisition blocks overlap, so the same forest is often
-captured **twice or more**, by different sensors, providers and seasons (leaf-on / leaf-off). LiS2Forest exploits these
-overlap zones to provide both a **large unlabeled set of paired point clouds** and a **labeled overlap subset**, which
-makes it possible to evaluate not only *how accurate* a model is, but also *how stable* its predictions are across
-acquisitions of the same forest.
-
 </td>
 <td width="38%" align="center" valign="middle">
 <img src="assets/phenologie_saisons.gif" alt="Seasonal NDVI over France" width="80%">
 </td>
 </tr>
 </table>
+Its distinctive feature is **multi-temporality**: LiDAR HD acquisition blocks overlap, so the same forest is often
+captured **twice or more**, by different sensors, providers and seasons (leaf-on / leaf-off). LiS2Forest exploits these
+overlap zones to provide both a **large unlabeled set of paired point clouds** and a **labeled overlap subset**, which
+makes it possible to evaluate not only *how accurate* a model is, but also *how stable* its predictions are across
+acquisitions of the same forest.
+
 
 ## 🎯 Objective: forest attribute models that are robust to acquisition conditions
  
