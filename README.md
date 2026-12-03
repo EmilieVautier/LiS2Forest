@@ -43,6 +43,7 @@ National LiDAR programmes such as LiDAR HD are flown block by block over several
 sensors, and in every season. An operational model must give **the same answer for the same forest, whatever the flight
 that captured it**, and say where it can be trusted. LiS2Forest is built to measure this.
 
+<p align="center"><img src="assets/generalization.svg" alt="Domains, generalization, transferability and robustness" width="100%"></p>
 
 ## 📊 LiS2Forest in numbers
 
