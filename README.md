@@ -11,7 +11,7 @@
 [![NeurIPS 2026 – REO-2](https://img.shields.io/badge/NeurIPS%202026-REO--2%20Workshop-6f42c1)](https://neurips.cc/virtual/2026/157080)
 [![arXiv FLORA](https://img.shields.io/badge/arXiv-2606.32023-b31b1b.svg)](https://arxiv.org/abs/2606.32023)
 [![Data](https://img.shields.io/badge/Data-coming%20soon-lightgrey)](#-download)
-[![License](https://img.shields.io/badge/License-TBD-lightgrey)](#-license)
+
 
 [**Paper**](https://neurips.cc/virtual/2026/157080) ·
 [**Download**](#-download) ·
@@ -173,10 +173,6 @@ If you use LiS2Forest, please cite:
 }
 ```
 
-## ⚖️ License
-
-*To be defined* (e.g. Etalab Open Licence 2.0, as for other IGN datasets). Please also respect the licences of the
-source data (LiDAR HD, Sentinel-2 / Copernicus, NFI).
 
 ## 🙏 Acknowledgements
 
