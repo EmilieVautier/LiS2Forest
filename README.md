@@ -66,7 +66,7 @@ that captured it**, and say where it can be trusted. LiS2Forest is built to meas
 | 🔁 **Labeled overlap subset** | **3,107** NFI plots acquired by ≥ 2 LiDAR flights (**6,645** point clouds) |
 | 🔗 **Unlabeled multi-temporal pairs** | **73,296** pairs from **51,936** locations (**146,626** point clouds, 60 m × 60 m) |
 | 🌲 **Forest types (pairs)** | FF1 broadleaf · FF2 coniferous · FF31 mixed broadleaf-dominant · FF32 mixed conifer-dominant |
-| 🛰️ **Sentinel-2** | annual time series aligned on each plot |
+| 🛰️ **Sentinel-2** | Monthly time series spanning one year, aligned with each plot. |
 
 ## 🗂️ Sub-datasets
 
@@ -98,7 +98,7 @@ acquisitions, …). Squares overlapping validation / test NFI plots are excluded
 
 ## 🧪 Benchmark tasks
 
-| # | Task | Data | Metric |
+| # | Task | Data | Metrics |
 |---|---|---|---|
 | 1 | **Regression** of the 6 forest structural attributes | `LiS2Forest_NFI` | rRMSE (%), R² |
 | 2 | **Classification** of forest type and phenology | `LiS2Forest_NFI` | OA, weighted F1, mIoU |
